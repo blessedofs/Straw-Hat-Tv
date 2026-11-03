@@ -22,7 +22,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install Crunchyroll metadata client
-        run: pip install "git+https://github.com/PD-Codes/crunchyroll-api.git"
+  run: |
+    python -m pip install --upgrade pip
+    pip uninstall -y crunchyroll-api || true
+    pip install --no-cache-dir "git+https://github.com/PD-Codes/crunchyroll-api.git@main"
 
       - name: Generate One Piece direct-link map
         run: python generate_crunchyroll_map.py
